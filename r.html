@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile with Switch</title>
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --card: #ffffff;
+      --text: #222;
+      --accent: #099;
+    }
+
+    body.dark {
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --text: #f5f5f5;
+    }
+
+    * {
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 255, 195, 0.1);
+      text-align: center;
+      max-width: 320px;
+      border: 2px solid var(--accent);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid var(--accent);
+    }
+
+    h2 {
+      margin: 10px 0 5px;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .socials {
+      margin-top: 15px;
+    }
+
+    .socials a {
+      margin: 0 8px;
+      font-size: 24px;
+      color: var(--accent);
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .socials a:hover {
+      transform: scale(1.2);
+    }
+
+    /* Toggle Switch Style */
+    .toggle-wrapper {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .toggle-circle {
+      height: 22px;
+      width: 22px;
+      background-color: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      left: 4px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    body.dark .toggle-circle {
+      left: 34px;
+    }
+
+    .icon {
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toggle Switch -->
+  <div class="toggle-wrapper">
+    <div class="toggle" onclick="toggleDarkMode()">
+      <div class="toggle-circle" id="toggleIcon">☀️</div>
+    </div>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="card">
+    <img src="me.jpg" alt="Profile" class="avatar" />
+    <h2>Rafhael Garing</h2>
+    <p>Pelajar • PPLG • Kelas 11</p>
+    <div class="socials">
+      <a href="https://instagram.com/rafhaelgaring">📷</a>
+      <a href="https://github.com/faelz2na-cx">💻</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      const body = document.body;
+      const icon = document.getElementById("toggleIcon");
+
+      body.classList.toggle("dark");
+
+      // Ganti ikon
+      if (body.classList.contains("dark")) {
+        icon.textContent = "🌙";
+      } else {
+        icon.textContent = "☀️";
+      }
+    }
+  </script>
+</body>
+</html>
